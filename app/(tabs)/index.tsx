@@ -19,7 +19,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+const { user, signOut } = useAuth();
 const { width } = Dimensions.get('window');
 const isSmallScreen = width < 380;
 const isTablet = width >= 768;
@@ -441,7 +441,44 @@ export default function TasksScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#16213E" />
-      
+
+<View style={styles.header}>
+  <View style={styles.headerTop}>
+    <View>
+      <Text style={styles.title} allowFontScaling={true}>Tasks</Text>
+      <Text style={styles.subtitle} allowFontScaling={true}>
+        Hello, {user?.name} 👋
+      </Text>
+      <Text style={styles.dateText} allowFontScaling={true}>
+        {new Date().toLocaleDateString('en-US', { 
+          weekday: 'long', 
+          month: 'short', 
+          day: 'numeric' 
+        })}
+      </Text>
+    </View>
+    <View style={styles.headerRight}>
+      <View style={styles.quickStats}>
+        <View style={styles.statBadge}>
+          <Text style={styles.statValue}>{stats.completed}</Text>
+          <Text style={styles.statLabel}>Done</Text>
+        </View>
+        <View style={styles.statBadge}>
+          <Text style={styles.statValue}>{stats.pending}</Text>
+          <Text style={styles.statLabel}>Todo</Text>
+        </View>
+      </View>
+      <TouchableOpacity 
+        style={styles.signOutButton}
+        onPress={signOut}
+        accessibilityLabel="Sign out"
+      >
+        <Ionicons name="log-out-outline" size={20} color="#94A3B8" />
+      </TouchableOpacity>
+    </View>
+  </View>
+</View>
+
       <KeyboardAvoidingView 
         style={styles.keyboardAvoid}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -1413,4 +1450,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
+  headerRight: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: 12,
+},
+dateText: {
+  fontSize: 12,
+  color: '#CBD5E1',
+  fontWeight: '500',
+},
+signOutButton: {
+  padding: 8,
+  borderRadius: 8,
+  backgroundColor: '#334155',
+},
 });
